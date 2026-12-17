@@ -1,0 +1,28 @@
+{
+  "name": "sunset-courier",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Sunset Courier. Опасный груз. — arcade 2.5D courier game for Yandex Games",
+  "scripts": {
+    "dev": "vite",
+    "dev:sdk": "vite build && npx @yandex-games/sdk-dev-proxy -p ./dist --dev-mode=true",
+    "build": "npm run typecheck && vite build && node tools/validate-build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "preview": "vite preview",
+    "zip": "node tools/zip.mjs",
+    "assets:ground": "node tools/gen-ground-tiles.mjs"
+  },
+  "dependencies": {
+    "phaser": "3.90.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@yandex-games/sdk-dev-proxy": "0.0.2",
+    "typescript": "5.9.3",
+    "vite": "7.3.8",
+    "vitest": "^4.1.12"
+  }
+}
